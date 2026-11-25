@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "video_file": "sample_story.mp4",
+  "title": "The Lighthouse Keeper Who Never Slept (Part 1)",
+  "description": "She kept the light burning for forty years. Then one night, it went out on its own.",
+  "tags": ["story", "mystery", "shorts"],
+  "ai_generated": true,
+  "made_for_kids": false,
+  "watermark_free": true,
+  "series_id": "lighthouse",
+  "part": 1,
+  "variant": {"hook": "stakes_first", "topic": "mystery"},
+  "platforms": {
+    "instagram": {"caption": "Forty years. One light. One night it went out by itself.", "trial_reel": "MANUAL"},
+    "tiktok": {"caption": "Forty years she kept it lit. Part 1."}
+  },
+  "licences": [
+    {"asset": "narration", "source": "Kokoro TTS", "licence": "Apache-2.0"},
+    {"asset": "music", "source": "ACE-Step (generated)", "licence": "Apache-2.0"},
+    {"asset": "waves.wav", "source": "Openverse", "licence": "CC0", "url": "https://openverse.org/audio/example"}
+  ],
+  "decision_log": [
+    {"at": "2026-11-22T10:00:00Z", "by": "owner", "decision": "Picked the lighthouse premise over two others"},
+    {"at": "2026-11-22T11:30:00Z", "by": "owner", "decision": "Rewrote the opening line to state the stakes"}
+  ]
+}

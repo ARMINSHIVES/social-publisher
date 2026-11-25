@@ -1,0 +1,61 @@
+# social-publisher settings. No keys or tokens here: those live in the OS keyring (service
+# "social_publisher"); see the README.
+
+# Local hours (24 h clock, your laptop's time zone) when nothing goes live. [start, end); [0, 0] turns it off.
+quiet_hours = [0, 7]
+
+# Per-platform guards. `daily` = posts going live in any rolling 24 h; `min_gap_hours` = spacing between go-live
+# times on one platform. The code clamps `daily` to the platform's own ceiling (YouTube 100, Instagram 50,
+# TikTok 5 pending inbox shares).
+[caps.youtube]
+daily = 3
+min_gap_hours = 2
+
+[caps.instagram]
+daily = 3
+min_gap_hours = 2
+
+[caps.tiktok]
+daily = 3
+min_gap_hours = 2
+
+[youtube]
+category_id = "24"           # Entertainment
+chunk_mb = 8                 # resumable upload chunk size (multiple of 256 KB)
+
+[instagram]
+graph_version = "v27.0"
+container_lead_minutes = 10  # scheduled posts: create the container this long before go-live
+poll_interval_s = 60         # Meta: poll status_code once a minute, at most 5 minutes
+poll_max_s = 300
+share_to_feed = true
+# Reels insight metric names were not confirmed in the saved docs (reference page 404). Fix here if the API
+# rejects one; the error lists the valid names.
+insights_metrics = "views,reach,shares,saved,total_interactions,ig_reels_avg_watch_time"
+
+[tiktok]
+chunk_mb = 10                # 5-64 MB per TikTok's media transfer rules
+
+# Temporary public bucket for Instagram's video_url. Any S3-compatible store works (Cloudflare R2, S3, B2).
+# Keys: R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY in Credential Manager.
+[bucket]
+endpoint_url = ""            # e.g. https://<account-id>.r2.cloudflarestorage.com
+name = "social-publisher-tmp"
+region = "auto"
+url_ttl_s = 3600
+
+# Feedback loop arms (factored bandits). Arms seen in posted metadata are added automatically.
+[bandit]
+hooks = ["stakes_first", "setup_first", "question", "cold_open"]
+lengths = ["under_30", "30_60", "60_90", "90_180", "long"]
+topics = []
+discount_per_week = 0.97
+explore = 0.2
+median_window = 20
+
+# Go-live windows (local hour ranges) for the slot arm.
+[bandit.slots]
+morning = [6, 12]
+afternoon = [12, 17]
+evening = [17, 22]
+night = [22, 6]
